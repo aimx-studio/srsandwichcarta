@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sr. Sándwich – Carta 2026</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mulish:wght@400;600;700;800&family=Playfair+Display+SC:wght@700&family=Shrikhand&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="style.css">
+
+</head>
+<body>
+<div class="container">
+
+  <!-- ===== ENCABEZADO ===== -->
+  <header>
+    <span class="badge">Carta 2026</span>
+    <h1 class="nombre">Sr. Sándwich</h1>
+    <div class="tagline">el mejor sabor</div>
+  </header>
+
+<form id="pedidoForm">
+
+  <!-- ===== SÁNDWICHES PERSONALES ===== -->
+  <section class="menu-section" style="--i:0">
+    <h2 onclick="toggleMenu(this)">🥪 Sándwiches Personales (22 cm)</h2>
+    <div class="platos" style="display:none;">
+      <div class="item">
+        <div class="item-linea">
+          <label><input type="checkbox" class="check-plato" name="SuperSandwich22cm" value="Súper Sándwich 22 cm" onchange="toggleCantidad(this); toggleDescripcion(this)">Súper Sándwich</label>
+          <span data-precio="16900">$16.900</span>
+          <input type="number" class="cantidad" name="SuperSandwich22cmCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+        <div class="descripcion" style="display:none;">Jamón, jamón mixto, salami, queso mozzarella, lechuga y salsa de la casa.</div>
+      </div>
+      <div class="item">
+        <div class="item-linea">
+          <label><input type="checkbox" class="check-plato" name="Hawaiano22cm" value="Hawaiano 22 cm" onchange="toggleCantidad(this); toggleDescripcion(this)">Hawaiano</label>
+          <span data-precio="17900">$17.900</span>
+          <input type="number" class="cantidad" name="Hawaiano22cmCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+        <div class="descripcion" style="display:none;">Jamón, piña, queso mozzarella y mayonesa.</div>
+      </div>
+      <div class="item">
+        <div class="item-linea">
+          <label><input type="checkbox" class="check-plato" name="Clasico22cm" value="Clásico 22 cm" onchange="toggleCantidad(this); toggleDescripcion(this)">Clásico</label>
+          <span data-precio="20900">$20.900</span>
+          <input type="number" class="cantidad" name="Clasico22cmCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+        <div class="descripcion" style="display:none;">Jamón, jamón ahumado, salami, pepinos agridulces, queso mozzarella, lechuga y salsa de la casa.</div>
+      </div>
+      <div class="item">
+        <div class="item-linea">
+          <label><input type="checkbox" class="check-plato" name="Ahumado22cm" value="Ahumado 22 cm" onchange="toggleCantidad(this); toggleDescripcion(this)">Ahumado</label>
+          <span data-precio="21900">$21.900</span>
+          <input type="number" class="cantidad" name="Ahumado22cmCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+        <div class="descripcion" style="display:none;">Jamón ahumado, queso mozzarella, lechuga y salsa de la casa.</div>
+      </div>
+      <div class="item">
+        <div class="item-linea">
+          <label><input type="checkbox" class="check-plato" name="Pollo22cm" value="Pollo 22 cm" onchange="toggleCantidad(this); toggleDescripcion(this)">Pollo</label>
+          <span data-precio="20900">$20.900</span>
+          <input type="number" class="cantidad" name="Pollo22cmCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+        <div class="descripcion" style="display:none;">Pollo desmechado, queso mozzarella, lechuga, tomate y salsa de la casa.</div>
+      </div>
+      <div class="item">
+        <div class="item-linea">
+          <label><input type="checkbox" class="check-plato" name="Tropical22cm" value="Tropical 22 cm" onchange="toggleCantidad(this); toggleDescripcion(this)">Tropical</label>
+          <span data-precio="22900">$22.900</span>
+          <input type="number" class="cantidad" name="Tropical22cmCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+        <div class="descripcion" style="display:none;">Pollo desmechado, piña, queso mozzarella, lechuga y salsa de la casa.</div>
+      </div>
+      <div class="item">
+        <div class="item-linea">
+          <label><input type="checkbox" class="check-plato" name="PechugaTeriyaki22cm" value="Pechuga Teriyaki 22 cm" onchange="toggleCantidad(this); toggleDescripcion(this)">Pechuga Teriyaki</label>
+          <span data-precio="23900">$23.900</span>
+          <input type="number" class="cantidad" name="PechugaTeriyaki22cmCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+        <div class="descripcion" style="display:none;">Pechuga en trozos, pimentón, cebolla, salsa teriyaki, queso mozzarella, lechuga, tomate y salsa de la casa.</div>
+      </div>
+      <div class="item">
+        <div class="item-linea">
+          <label><input type="checkbox" class="check-plato" name="SandwichDesmechado22cm" value="Sándwich Desmechado 22 cm" onchange="toggleCantidad(this); toggleDescripcion(this)">Sándwich Desmechado</label>
+          <span data-precio="22900">$22.900</span>
+          <input type="number" class="cantidad" name="SandwichDesmechado22cmCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+        <div class="descripcion" style="display:none;">Carne desmechada, apio, pimentón, cebolla, mostaza, salsa BBQ, pasta de tomate, lechuga, queso mozzarella, tomate y salsa de la casa.</div>
+      </div>
+      <div class="item">
+        <div class="item-linea">
+          <label><input type="checkbox" class="check-plato" name="SandwichAzteca22cm" value="Sándwich Azteca 22 cm" onchange="toggleCantidad(this); toggleDescripcion(this)">Sándwich Azteca</label>
+          <span data-precio="23900">$23.900</span>
+          <input type="number" class="cantidad" name="SandwichAzteca22cmCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+        <div class="descripcion" style="display:none;">Carne desmechada, chile suave, guacamole, tostacos, queso mozzarella, lechuga, cebolla, tomate y salsa de la casa.</div>
+      </div>
+      <div class="item">
+        <div class="item-linea">
+          <label><input type="checkbox" class="check-plato" name="SandwichPaisa22cm" value="Sándwich Paisa 22 cm" onchange="toggleCantidad(this); toggleDescripcion(this)">Sándwich Paisa</label>
+          <span data-precio="23900">$23.900</span>
+          <input type="number" class="cantidad" name="SandwichPaisa22cmCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+        <div class="descripcion" style="display:none;">Carne desmechada, frijol refrito, cebolla, maicitos, guacamole, queso mozzarella, lechuga, tomate y salsa de la casa.</div>
+      </div>
+      <div class="item">
+        <div class="item-linea">
+          <label><input type="checkbox" class="check-plato" name="SandwichdeCarne22cm" value="Sándwich de Carne 22 cm" onchange="toggleCantidad(this); toggleDescripcion(this)">Sándwich de Carne</label>
+          <span data-precio="23900">$23.900</span>
+          <input type="number" class="cantidad" name="SandwichdeCarne22cmCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+        <div class="descripcion" style="display:none;">Carne de res en trozos, cebolla salteada, salsa inglesa, salsa para carnes, queso mozzarella, lechuga, tomate y salsa de la casa.</div>
+      </div>
+      <div class="item">
+        <div class="item-linea">
+          <label><input type="checkbox" class="check-plato" name="SandwichMixto22cm" value="Sándwich Mixto 22 cm" onchange="toggleCantidad(this); toggleDescripcion(this)">Sándwich Mixto</label>
+          <span data-precio="23900">$23.900</span>
+          <input type="number" class="cantidad" name="SandwichMixto22cmCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+        <div class="descripcion" style="display:none;">Carne desmechada, pollo desmechado, salsa mixta, queso mozzarella, lechuga, tomate y salsa de la casa.</div>
+      </div>
+      <div class="item">
+        <div class="item-linea">
+          <label><input type="checkbox" class="check-plato" name="SandwichCerdoAgridulce22cm" value="Sándwich Cerdo Agridulce 22 cm" onchange="toggleCantidad(this); toggleDescripcion(this)">Sándwich Cerdo Agridulce</label>
+          <span data-precio="23900">$23.900</span>
+          <input type="number" class="cantidad" name="SandwichCerdoAgridulce22cmCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+        <div class="descripcion" style="display:none;">Lomo de cerdo, salsa agridulce, queso mozzarella, tomate y salsa de la casa.</div>
+      </div>
+      <div class="item">
+        <div class="item-linea">
+          <label><input type="checkbox" class="check-plato" name="SandwichVegetales22cm" value="Sándwich Vegetales 22 cm" onchange="toggleCantidad(this); toggleDescripcion(this)">Sándwich Vegetales</label>
+          <span data-precio="20900">$20.900</span>
+          <input type="number" class="cantidad" name="SandwichVegetales22cmCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+        <div class="descripcion" style="display:none;">Pepinos agridulces, maicitos, champiñones, queso mozzarella, piña, lechuga, tomate y salsa de la casa.</div>
+      </div>
+    </div>
+  </section>
+  <!-- ===== SÁNDWICHES MINI ===== -->
+  <section class="menu-section" style="--i:1">
+    <h2 onclick="toggleMenu(this)">🥪 Sándwiches Mini (15 cm)</h2>
+    <div class="platos" style="display:none;">
+      <div class="item">
+        <div class="item-linea">
+          <label><input type="checkbox" class="check-plato" name="SuperSandwich15cm" value="Súper Sándwich 15 cm" onchange="toggleCantidad(this); toggleDescripcion(this)">Súper Sándwich</label>
+          <span data-precio="10900">$10.900</span>
+          <input type="number" class="cantidad" name="SuperSandwich15cmCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+        <div class="descripcion" style="display:none;">Jamón, jamón mixto, salami, queso mozzarella, lechuga y salsa de la casa.</div>
+      </div>
+      <div class="item">
+        <div class="item-linea">
+          <label><input type="checkbox" class="check-plato" name="Hawaiano15cm" value="Hawaiano 15 cm" onchange="toggleCantidad(this); toggleDescripcion(this)">Hawaiano</label>
+          <span data-precio="11900">$11.900</span>
+          <input type="number" class="cantidad" name="Hawaiano15cmCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+        <div class="descripcion" style="display:none;">Jamón, piña, queso mozzarella y mayonesa.</div>
+      </div>
+      <div class="item">
+        <div class="item-linea">
+          <label><input type="checkbox" class="check-plato" name="Clasico15cm" value="Clásico 15 cm" onchange="toggleCantidad(this); toggleDescripcion(this)">Clásico</label>
+          <span data-precio="13900">$13.900</span>
+          <input type="number" class="cantidad" name="Clasico15cmCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+        <div class="descripcion" style="display:none;">Jamón, jamón ahumado, salami, pepinos agridulces, queso mozzarella, lechuga y salsa de la casa.</div>
+      </div>
+      <div class="item">
+        <div class="item-linea">
+          <label><input type="checkbox" class="check-plato" name="Ahumado15cm" value="Ahumado 15 cm" onchange="toggleCantidad(this); toggleDescripcion(this)">Ahumado</label>
+          <span data-precio="13900">$13.900</span>
+          <input type="number" class="cantidad" name="Ahumado15cmCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+        <div class="descripcion" style="display:none;">Jamón ahumado, queso mozzarella, lechuga y salsa de la casa.</div>
+      </div>
+      <div class="item">
+        <div class="item-linea">
+          <label><input type="checkbox" class="check-plato" name="Pollo15cm" value="Pollo 15 cm" onchange="toggleCantidad(this); toggleDescripcion(this)">Pollo</label>
+          <span data-precio="13900">$13.900</span>
+          <input type="number" class="cantidad" name="Pollo15cmCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+        <div class="descripcion" style="display:none;">Pollo desmechado, queso mozzarella, lechuga, tomate y salsa de la casa.</div>
+      </div>
+      <div class="item">
+        <div class="item-linea">
+          <label><input type="checkbox" class="check-plato" name="Tropical15cm" value="Tropical 15 cm" onchange="toggleCantidad(this); toggleDescripcion(this)">Tropical</label>
+          <span data-precio="13900">$13.900</span>
+          <input type="number" class="cantidad" name="Tropical15cmCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+        <div class="descripcion" style="display:none;">Pollo desmechado, piña, queso mozzarella, lechuga y salsa de la casa.</div>
+      </div>
+      <div class="item">
+        <div class="item-linea">
+          <label><input type="checkbox" class="check-plato" name="SandwichDesmechado15cm" value="Sándwich Desmechado 15 cm" onchange="toggleCantidad(this); toggleDescripcion(this)">Sándwich Desmechado</label>
+          <span data-precio="14500">$14.500</span>
+          <input type="number" class="cantidad" name="SandwichDesmechado15cmCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+        <div class="descripcion" style="display:none;">Carne desmechada, apio, pimentón, cebolla, mostaza, salsa BBQ, pasta de tomate, lechuga, queso mozzarella, tomate y salsa de la casa.</div>
+      </div>
+      <div class="item">
+        <div class="item-linea">
+          <label><input type="checkbox" class="check-plato" name="SandwichAzteca15cm" value="Sándwich Azteca 15 cm" onchange="toggleCantidad(this); toggleDescripcion(this)">Sándwich Azteca</label>
+          <span data-precio="14500">$14.500</span>
+          <input type="number" class="cantidad" name="SandwichAzteca15cmCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+        <div class="descripcion" style="display:none;">Carne desmechada, chile suave, guacamole, tostacos, queso mozzarella, lechuga, cebolla, tomate y salsa de la casa.</div>
+      </div>
+      <div class="item">
+        <div class="item-linea">
+          <label><input type="checkbox" class="check-plato" name="SandwichPaisa15cm" value="Sándwich Paisa 15 cm" onchange="toggleCantidad(this); toggleDescripcion(this)">Sándwich Paisa</label>
+          <span data-precio="14700">$14.700</span>
+          <input type="number" class="cantidad" name="SandwichPaisa15cmCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+        <div class="descripcion" style="display:none;">Carne desmechada, frijol refrito, cebolla, maicitos, guacamole, queso mozzarella, lechuga, tomate y salsa de la casa.</div>
+      </div>
+      <div class="item">
+        <div class="item-linea">
+          <label><input type="checkbox" class="check-plato" name="SandwichCerdoAgridulce15cm" value="Sándwich Cerdo Agridulce 15 cm" onchange="toggleCantidad(this); toggleDescripcion(this)">Sándwich Cerdo Agridulce</label>
+          <span data-precio="14500">$14.500</span>
+          <input type="number" class="cantidad" name="SandwichCerdoAgridulce15cmCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+        <div class="descripcion" style="display:none;">Lomo de cerdo, salsa agridulce, queso mozzarella, tomate y salsa de la casa.</div>
+      </div>
+    </div>
+  </section>
+  <!-- ===== PERSONAL EN COMBO ===== -->
+  <section class="menu-section" style="--i:2">
+    <h2 onclick="toggleMenu(this)">🍽️ Personal en Combo (22 cm)</h2>
+    <div class="platos" style="display:none;">
+      <div class="item">
+        <div class="item-linea">
+          <label><input type="checkbox" class="check-plato" name="SuperSandwich22cmencombo" value="Súper Sándwich 22 cm en combo" onchange="toggleCantidad(this); toggleDescripcion(this)">Súper Sándwich</label>
+          <span data-precio="28900">$28.900</span>
+          <input type="number" class="cantidad" name="SuperSandwich22cmencomboCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+        <div class="descripcion" style="display:none;">Jamón, jamón mixto, salami, queso mozzarella, lechuga y salsa de la casa. Incluye papas y gaseosa o limonada, al mismo valor. Elige tus papas y tu bebida.<div class="combo-opts pendiente" style="display:flex;"><div class="combo-aviso">👇 Elige tus papas y tu bebida: van incluidas en el combo, sin costo extra.</div><label>🍟 Papas<select class="opt-combo papas"><option value="" disabled selected>Elige papas</option><option value="Papas a la francesa">Papas a la francesa</option><option value="Papas en cascos">Papas en cascos</option><option value="Papas mixtas">Papas mixtas</option></select></label><label>🥤 Bebida<select class="opt-combo bebida"><option value="" disabled selected>Elige bebida</option><option value="Manzana">Manzana</option><option value="Uva">Uva</option><option value="Colombiana">Colombiana</option><option value="Coca-Cola">Coca-Cola</option><option value="Coca-Cola Zero">Coca-Cola Zero</option><option value="Premio">Premio</option><option value="Quatro">Quatro</option><option value="Agua Brisa manzana">Agua Brisa manzana</option><option value="Agua Brisa limón">Agua Brisa limón</option><option value="Fuze Tea limón">Fuze Tea limón</option><option value="Fuze Tea mango manzanilla">Fuze Tea mango manzanilla</option><option value="Limonada natural">Limonada natural</option></select></label></div></div>
+      </div>
+      <div class="item">
+        <div class="item-linea">
+          <label><input type="checkbox" class="check-plato" name="Hawaiano22cmencombo" value="Hawaiano 22 cm en combo" onchange="toggleCantidad(this); toggleDescripcion(this)">Hawaiano</label>
+          <span data-precio="29900">$29.900</span>
+          <input type="number" class="cantidad" name="Hawaiano22cmencomboCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+        <div class="descripcion" style="display:none;">Jamón, piña, queso mozzarella y mayonesa. Incluye papas y gaseosa o limonada, al mismo valor. Elige tus papas y tu bebida.<div class="combo-opts pendiente" style="display:flex;"><div class="combo-aviso">👇 Elige tus papas y tu bebida: van incluidas en el combo, sin costo extra.</div><label>🍟 Papas<select class="opt-combo papas"><option value="" disabled selected>Elige papas</option><option value="Papas a la francesa">Papas a la francesa</option><option value="Papas en cascos">Papas en cascos</option><option value="Papas mixtas">Papas mixtas</option></select></label><label>🥤 Bebida<select class="opt-combo bebida"><option value="" disabled selected>Elige bebida</option><option value="Manzana">Manzana</option><option value="Uva">Uva</option><option value="Colombiana">Colombiana</option><option value="Coca-Cola">Coca-Cola</option><option value="Coca-Cola Zero">Coca-Cola Zero</option><option value="Premio">Premio</option><option value="Quatro">Quatro</option><option value="Agua Brisa manzana">Agua Brisa manzana</option><option value="Agua Brisa limón">Agua Brisa limón</option><option value="Fuze Tea limón">Fuze Tea limón</option><option value="Fuze Tea mango manzanilla">Fuze Tea mango manzanilla</option><option value="Limonada natural">Limonada natural</option></select></label></div></div>
+      </div>
+      <div class="item">
+        <div class="item-linea">
+          <label><input type="checkbox" class="check-plato" name="Clasico22cmencombo" value="Clásico 22 cm en combo" onchange="toggleCantidad(this); toggleDescripcion(this)">Clásico</label>
+          <span data-precio="33900">$33.900</span>
+          <input type="number" class="cantidad" name="Clasico22cmencomboCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+        <div class="descripcion" style="display:none;">Jamón, jamón ahumado, salami, pepinos agridulces, queso mozzarella, lechuga y salsa de la casa. Incluye papas y gaseosa o limonada, al mismo valor. Elige tus papas y tu bebida.<div class="combo-opts pendiente" style="display:flex;"><div class="combo-aviso">👇 Elige tus papas y tu bebida: van incluidas en el combo, sin costo extra.</div><label>🍟 Papas<select class="opt-combo papas"><option value="" disabled selected>Elige papas</option><option value="Papas a la francesa">Papas a la francesa</option><option value="Papas en cascos">Papas en cascos</option><option value="Papas mixtas">Papas mixtas</option></select></label><label>🥤 Bebida<select class="opt-combo bebida"><option value="" disabled selected>Elige bebida</option><option value="Manzana">Manzana</option><option value="Uva">Uva</option><option value="Colombiana">Colombiana</option><option value="Coca-Cola">Coca-Cola</option><option value="Coca-Cola Zero">Coca-Cola Zero</option><option value="Premio">Premio</option><option value="Quatro">Quatro</option><option value="Agua Brisa manzana">Agua Brisa manzana</option><option value="Agua Brisa limón">Agua Brisa limón</option><option value="Fuze Tea limón">Fuze Tea limón</option><option value="Fuze Tea mango manzanilla">Fuze Tea mango manzanilla</option><option value="Limonada natural">Limonada natural</option></select></label></div></div>
+      </div>
+      <div class="item">
+        <div class="item-linea">
+          <label><input type="checkbox" class="check-plato" name="Ahumado22cmencombo" value="Ahumado 22 cm en combo" onchange="toggleCantidad(this); toggleDescripcion(this)">Ahumado</label>
+          <span data-precio="34900">$34.900</span>
+          <input type="number" class="cantidad" name="Ahumado22cmencomboCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+        <div class="descripcion" style="display:none;">Jamón ahumado, queso mozzarella, lechuga y salsa de la casa. Incluye papas y gaseosa o limonada, al mismo valor. Elige tus papas y tu bebida.<div class="combo-opts pendiente" style="display:flex;"><div class="combo-aviso">👇 Elige tus papas y tu bebida: van incluidas en el combo, sin costo extra.</div><label>🍟 Papas<select class="opt-combo papas"><option value="" disabled selected>Elige papas</option><option value="Papas a la francesa">Papas a la francesa</option><option value="Papas en cascos">Papas en cascos</option><option value="Papas mixtas">Papas mixtas</option></select></label><label>🥤 Bebida<select class="opt-combo bebida"><option value="" disabled selected>Elige bebida</option><option value="Manzana">Manzana</option><option value="Uva">Uva</option><option value="Colombiana">Colombiana</option><option value="Coca-Cola">Coca-Cola</option><option value="Coca-Cola Zero">Coca-Cola Zero</option><option value="Premio">Premio</option><option value="Quatro">Quatro</option><option value="Agua Brisa manzana">Agua Brisa manzana</option><option value="Agua Brisa limón">Agua Brisa limón</option><option value="Fuze Tea limón">Fuze Tea limón</option><option value="Fuze Tea mango manzanilla">Fuze Tea mango manzanilla</option><option value="Limonada natural">Limonada natural</option></select></label></div></div>
+      </div>
+      <div class="item">
+        <div class="item-linea">
+          <label><input type="checkbox" class="check-plato" name="Pollo22cmencombo" value="Pollo 22 cm en combo" onchange="toggleCantidad(this); toggleDescripcion(this)">Pollo</label>
+          <span data-precio="33900">$33.900</span>
+          <input type="number" class="cantidad" name="Pollo22cmencomboCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+        <div class="descripcion" style="display:none;">Pollo desmechado, queso mozzarella, lechuga, tomate y salsa de la casa. Incluye papas y gaseosa o limonada, al mismo valor. Elige tus papas y tu bebida.<div class="combo-opts pendiente" style="display:flex;"><div class="combo-aviso">👇 Elige tus papas y tu bebida: van incluidas en el combo, sin costo extra.</div><label>🍟 Papas<select class="opt-combo papas"><option value="" disabled selected>Elige papas</option><option value="Papas a la francesa">Papas a la francesa</option><option value="Papas en cascos">Papas en cascos</option><option value="Papas mixtas">Papas mixtas</option></select></label><label>🥤 Bebida<select class="opt-combo bebida"><option value="" disabled selected>Elige bebida</option><option value="Manzana">Manzana</option><option value="Uva">Uva</option><option value="Colombiana">Colombiana</option><option value="Coca-Cola">Coca-Cola</option><option value="Coca-Cola Zero">Coca-Cola Zero</option><option value="Premio">Premio</option><option value="Quatro">Quatro</option><option value="Agua Brisa manzana">Agua Brisa manzana</option><option value="Agua Brisa limón">Agua Brisa limón</option><option value="Fuze Tea limón">Fuze Tea limón</option><option value="Fuze Tea mango manzanilla">Fuze Tea mango manzanilla</option><option value="Limonada natural">Limonada natural</option></select></label></div></div>
+      </div>
+      <div class="item">
+        <div class="item-linea">
+          <label><input type="checkbox" class="check-plato" name="Tropical22cmencombo" value="Tropical 22 cm en combo" onchange="toggleCantidad(this); toggleDescripcion(this)">Tropical</label>
+          <span data-precio="34900">$34.900</span>
+          <input type="number" class="cantidad" name="Tropical22cmencomboCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+        <div class="descripcion" style="display:none;">Pollo desmechado, piña, queso mozzarella, lechuga y salsa de la casa. Incluye papas y gaseosa o limonada, al mismo valor. Elige tus papas y tu bebida.<div class="combo-opts pendiente" style="display:flex;"><div class="combo-aviso">👇 Elige tus papas y tu bebida: van incluidas en el combo, sin costo extra.</div><label>🍟 Papas<select class="opt-combo papas"><option value="" disabled selected>Elige papas</option><option value="Papas a la francesa">Papas a la francesa</option><option value="Papas en cascos">Papas en cascos</option><option value="Papas mixtas">Papas mixtas</option></select></label><label>🥤 Bebida<select class="opt-combo bebida"><option value="" disabled selected>Elige bebida</option><option value="Manzana">Manzana</option><option value="Uva">Uva</option><option value="Colombiana">Colombiana</option><option value="Coca-Cola">Coca-Cola</option><option value="Coca-Cola Zero">Coca-Cola Zero</option><option value="Premio">Premio</option><option value="Quatro">Quatro</option><option value="Agua Brisa manzana">Agua Brisa manzana</option><option value="Agua Brisa limón">Agua Brisa limón</option><option value="Fuze Tea limón">Fuze Tea limón</option><option value="Fuze Tea mango manzanilla">Fuze Tea mango manzanilla</option><option value="Limonada natural">Limonada natural</option></select></label></div></div>
+      </div>
+      <div class="item">
+        <div class="item-linea">
+          <label><input type="checkbox" class="check-plato" name="PechugaTeriyaki22cmencombo" value="Pechuga Teriyaki 22 cm en combo" onchange="toggleCantidad(this); toggleDescripcion(this)">Pechuga Teriyaki</label>
+          <span data-precio="35900">$35.900</span>
+          <input type="number" class="cantidad" name="PechugaTeriyaki22cmencomboCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+        <div class="descripcion" style="display:none;">Pechuga en trozos, pimentón, cebolla, salsa teriyaki, queso mozzarella, lechuga, tomate y salsa de la casa. Incluye papas y gaseosa o limonada, al mismo valor. Elige tus papas y tu bebida.<div class="combo-opts pendiente" style="display:flex;"><div class="combo-aviso">👇 Elige tus papas y tu bebida: van incluidas en el combo, sin costo extra.</div><label>🍟 Papas<select class="opt-combo papas"><option value="" disabled selected>Elige papas</option><option value="Papas a la francesa">Papas a la francesa</option><option value="Papas en cascos">Papas en cascos</option><option value="Papas mixtas">Papas mixtas</option></select></label><label>🥤 Bebida<select class="opt-combo bebida"><option value="" disabled selected>Elige bebida</option><option value="Manzana">Manzana</option><option value="Uva">Uva</option><option value="Colombiana">Colombiana</option><option value="Coca-Cola">Coca-Cola</option><option value="Coca-Cola Zero">Coca-Cola Zero</option><option value="Premio">Premio</option><option value="Quatro">Quatro</option><option value="Agua Brisa manzana">Agua Brisa manzana</option><option value="Agua Brisa limón">Agua Brisa limón</option><option value="Fuze Tea limón">Fuze Tea limón</option><option value="Fuze Tea mango manzanilla">Fuze Tea mango manzanilla</option><option value="Limonada natural">Limonada natural</option></select></label></div></div>
+      </div>
+      <div class="item">
+        <div class="item-linea">
+          <label><input type="checkbox" class="check-plato" name="SandwichDesmechado22cmencombo" value="Sándwich Desmechado 22 cm en combo" onchange="toggleCantidad(this); toggleDescripcion(this)">Sándwich Desmechado</label>
+          <span data-precio="34900">$34.900</span>
+          <input type="number" class="cantidad" name="SandwichDesmechado22cmencomboCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+        <div class="descripcion" style="display:none;">Carne desmechada, apio, pimentón, cebolla, mostaza, salsa BBQ, pasta de tomate, lechuga, queso mozzarella, tomate y salsa de la casa. Incluye papas y gaseosa o limonada, al mismo valor. Elige tus papas y tu bebida.<div class="combo-opts pendiente" style="display:flex;"><div class="combo-aviso">👇 Elige tus papas y tu bebida: van incluidas en el combo, sin costo extra.</div><label>🍟 Papas<select class="opt-combo papas"><option value="" disabled selected>Elige papas</option><option value="Papas a la francesa">Papas a la francesa</option><option value="Papas en cascos">Papas en cascos</option><option value="Papas mixtas">Papas mixtas</option></select></label><label>🥤 Bebida<select class="opt-combo bebida"><option value="" disabled selected>Elige bebida</option><option value="Manzana">Manzana</option><option value="Uva">Uva</option><option value="Colombiana">Colombiana</option><option value="Coca-Cola">Coca-Cola</option><option value="Coca-Cola Zero">Coca-Cola Zero</option><option value="Premio">Premio</option><option value="Quatro">Quatro</option><option value="Agua Brisa manzana">Agua Brisa manzana</option><option value="Agua Brisa limón">Agua Brisa limón</option><option value="Fuze Tea limón">Fuze Tea limón</option><option value="Fuze Tea mango manzanilla">Fuze Tea mango manzanilla</option><option value="Limonada natural">Limonada natural</option></select></label></div></div>
+      </div>
+      <div class="item">
+        <div class="item-linea">
+          <label><input type="checkbox" class="check-plato" name="SandwichAzteca22cmencombo" value="Sándwich Azteca 22 cm en combo" onchange="toggleCantidad(this); toggleDescripcion(this)">Sándwich Azteca</label>
+          <span data-precio="34900">$34.900</span>
+          <input type="number" class="cantidad" name="SandwichAzteca22cmencomboCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+        <div class="descripcion" style="display:none;">Carne desmechada, chile suave, guacamole, tostacos, queso mozzarella, lechuga, cebolla, tomate y salsa de la casa. Incluye papas y gaseosa o limonada, al mismo valor. Elige tus papas y tu bebida.<div class="combo-opts pendiente" style="display:flex;"><div class="combo-aviso">👇 Elige tus papas y tu bebida: van incluidas en el combo, sin costo extra.</div><label>🍟 Papas<select class="opt-combo papas"><option value="" disabled selected>Elige papas</option><option value="Papas a la francesa">Papas a la francesa</option><option value="Papas en cascos">Papas en cascos</option><option value="Papas mixtas">Papas mixtas</option></select></label><label>🥤 Bebida<select class="opt-combo bebida"><option value="" disabled selected>Elige bebida</option><option value="Manzana">Manzana</option><option value="Uva">Uva</option><option value="Colombiana">Colombiana</option><option value="Coca-Cola">Coca-Cola</option><option value="Coca-Cola Zero">Coca-Cola Zero</option><option value="Premio">Premio</option><option value="Quatro">Quatro</option><option value="Agua Brisa manzana">Agua Brisa manzana</option><option value="Agua Brisa limón">Agua Brisa limón</option><option value="Fuze Tea limón">Fuze Tea limón</option><option value="Fuze Tea mango manzanilla">Fuze Tea mango manzanilla</option><option value="Limonada natural">Limonada natural</option></select></label></div></div>
+      </div>
+      <div class="item">
+        <div class="item-linea">
+          <label><input type="checkbox" class="check-plato" name="SandwichPaisa22cmencombo" value="Sándwich Paisa 22 cm en combo" onchange="toggleCantidad(this); toggleDescripcion(this)">Sándwich Paisa</label>
+          <span data-precio="35900">$35.900</span>
+          <input type="number" class="cantidad" name="SandwichPaisa22cmencomboCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+        <div class="descripcion" style="display:none;">Carne desmechada, frijol refrito, cebolla, maicitos, guacamole, queso mozzarella, lechuga, tomate y salsa de la casa. Incluye papas y gaseosa o limonada, al mismo valor. Elige tus papas y tu bebida.<div class="combo-opts pendiente" style="display:flex;"><div class="combo-aviso">👇 Elige tus papas y tu bebida: van incluidas en el combo, sin costo extra.</div><label>🍟 Papas<select class="opt-combo papas"><option value="" disabled selected>Elige papas</option><option value="Papas a la francesa">Papas a la francesa</option><option value="Papas en cascos">Papas en cascos</option><option value="Papas mixtas">Papas mixtas</option></select></label><label>🥤 Bebida<select class="opt-combo bebida"><option value="" disabled selected>Elige bebida</option><option value="Manzana">Manzana</option><option value="Uva">Uva</option><option value="Colombiana">Colombiana</option><option value="Coca-Cola">Coca-Cola</option><option value="Coca-Cola Zero">Coca-Cola Zero</option><option value="Premio">Premio</option><option value="Quatro">Quatro</option><option value="Agua Brisa manzana">Agua Brisa manzana</option><option value="Agua Brisa limón">Agua Brisa limón</option><option value="Fuze Tea limón">Fuze Tea limón</option><option value="Fuze Tea mango manzanilla">Fuze Tea mango manzanilla</option><option value="Limonada natural">Limonada natural</option></select></label></div></div>
+      </div>
+      <div class="item">
+        <div class="item-linea">
+          <label><input type="checkbox" class="check-plato" name="SandwichdeCarne22cmencombo" value="Sándwich de Carne 22 cm en combo" onchange="toggleCantidad(this); toggleDescripcion(this)">Sándwich de Carne</label>
+          <span data-precio="35900">$35.900</span>
+          <input type="number" class="cantidad" name="SandwichdeCarne22cmencomboCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+        <div class="descripcion" style="display:none;">Carne de res en trozos, cebolla salteada, salsa inglesa, salsa para carnes, queso mozzarella, lechuga, tomate y salsa de la casa. Incluye papas y gaseosa o limonada, al mismo valor. Elige tus papas y tu bebida.<div class="combo-opts pendiente" style="display:flex;"><div class="combo-aviso">👇 Elige tus papas y tu bebida: van incluidas en el combo, sin costo extra.</div><label>🍟 Papas<select class="opt-combo papas"><option value="" disabled selected>Elige papas</option><option value="Papas a la francesa">Papas a la francesa</option><option value="Papas en cascos">Papas en cascos</option><option value="Papas mixtas">Papas mixtas</option></select></label><label>🥤 Bebida<select class="opt-combo bebida"><option value="" disabled selected>Elige bebida</option><option value="Manzana">Manzana</option><option value="Uva">Uva</option><option value="Colombiana">Colombiana</option><option value="Coca-Cola">Coca-Cola</option><option value="Coca-Cola Zero">Coca-Cola Zero</option><option value="Premio">Premio</option><option value="Quatro">Quatro</option><option value="Agua Brisa manzana">Agua Brisa manzana</option><option value="Agua Brisa limón">Agua Brisa limón</option><option value="Fuze Tea limón">Fuze Tea limón</option><option value="Fuze Tea mango manzanilla">Fuze Tea mango manzanilla</option><option value="Limonada natural">Limonada natural</option></select></label></div></div>
+      </div>
+      <div class="item">
+        <div class="item-linea">
+          <label><input type="checkbox" class="check-plato" name="SandwichMixto22cmencombo" value="Sándwich Mixto 22 cm en combo" onchange="toggleCantidad(this); toggleDescripcion(this)">Sándwich Mixto</label>
+          <span data-precio="35900">$35.900</span>
+          <input type="number" class="cantidad" name="SandwichMixto22cmencomboCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+        <div class="descripcion" style="display:none;">Carne desmechada, pollo desmechado, salsa mixta, queso mozzarella, lechuga, tomate y salsa de la casa. Incluye papas y gaseosa o limonada, al mismo valor. Elige tus papas y tu bebida.<div class="combo-opts pendiente" style="display:flex;"><div class="combo-aviso">👇 Elige tus papas y tu bebida: van incluidas en el combo, sin costo extra.</div><label>🍟 Papas<select class="opt-combo papas"><option value="" disabled selected>Elige papas</option><option value="Papas a la francesa">Papas a la francesa</option><option value="Papas en cascos">Papas en cascos</option><option value="Papas mixtas">Papas mixtas</option></select></label><label>🥤 Bebida<select class="opt-combo bebida"><option value="" disabled selected>Elige bebida</option><option value="Manzana">Manzana</option><option value="Uva">Uva</option><option value="Colombiana">Colombiana</option><option value="Coca-Cola">Coca-Cola</option><option value="Coca-Cola Zero">Coca-Cola Zero</option><option value="Premio">Premio</option><option value="Quatro">Quatro</option><option value="Agua Brisa manzana">Agua Brisa manzana</option><option value="Agua Brisa limón">Agua Brisa limón</option><option value="Fuze Tea limón">Fuze Tea limón</option><option value="Fuze Tea mango manzanilla">Fuze Tea mango manzanilla</option><option value="Limonada natural">Limonada natural</option></select></label></div></div>
+      </div>
+      <div class="item">
+        <div class="item-linea">
+          <label><input type="checkbox" class="check-plato" name="SandwichCerdoAgridulce22cmencombo" value="Sándwich Cerdo Agridulce 22 cm en combo" onchange="toggleCantidad(this); toggleDescripcion(this)">Sándwich Cerdo Agridulce</label>
+          <span data-precio="35900">$35.900</span>
+          <input type="number" class="cantidad" name="SandwichCerdoAgridulce22cmencomboCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+        <div class="descripcion" style="display:none;">Lomo de cerdo, salsa agridulce, queso mozzarella, tomate y salsa de la casa. Incluye papas y gaseosa o limonada, al mismo valor. Elige tus papas y tu bebida.<div class="combo-opts pendiente" style="display:flex;"><div class="combo-aviso">👇 Elige tus papas y tu bebida: van incluidas en el combo, sin costo extra.</div><label>🍟 Papas<select class="opt-combo papas"><option value="" disabled selected>Elige papas</option><option value="Papas a la francesa">Papas a la francesa</option><option value="Papas en cascos">Papas en cascos</option><option value="Papas mixtas">Papas mixtas</option></select></label><label>🥤 Bebida<select class="opt-combo bebida"><option value="" disabled selected>Elige bebida</option><option value="Manzana">Manzana</option><option value="Uva">Uva</option><option value="Colombiana">Colombiana</option><option value="Coca-Cola">Coca-Cola</option><option value="Coca-Cola Zero">Coca-Cola Zero</option><option value="Premio">Premio</option><option value="Quatro">Quatro</option><option value="Agua Brisa manzana">Agua Brisa manzana</option><option value="Agua Brisa limón">Agua Brisa limón</option><option value="Fuze Tea limón">Fuze Tea limón</option><option value="Fuze Tea mango manzanilla">Fuze Tea mango manzanilla</option><option value="Limonada natural">Limonada natural</option></select></label></div></div>
+      </div>
+    </div>
+  </section>
+  <!-- ===== MINI EN COMBO ===== -->
+  <section class="menu-section" style="--i:3">
+    <h2 onclick="toggleMenu(this)">🍽️ Mini en Combo (15 cm)</h2>
+    <div class="platos" style="display:none;">
+      <div class="item">
+        <div class="item-linea">
+          <label><input type="checkbox" class="check-plato" name="SuperSandwich15cmencombo" value="Súper Sándwich 15 cm en combo" onchange="toggleCantidad(this); toggleDescripcion(this)">Súper Sándwich</label>
+          <span data-precio="20900">$20.900</span>
+          <input type="number" class="cantidad" name="SuperSandwich15cmencomboCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+        <div class="descripcion" style="display:none;">Jamón, jamón mixto, salami, queso mozzarella, lechuga y salsa de la casa. Incluye papas y gaseosa o limonada, al mismo valor. Elige tus papas y tu bebida.<div class="combo-opts pendiente" style="display:flex;"><div class="combo-aviso">👇 Elige tus papas y tu bebida: van incluidas en el combo, sin costo extra.</div><label>🍟 Papas<select class="opt-combo papas"><option value="" disabled selected>Elige papas</option><option value="Papas a la francesa">Papas a la francesa</option><option value="Papas en cascos">Papas en cascos</option><option value="Papas mixtas">Papas mixtas</option></select></label><label>🥤 Bebida<select class="opt-combo bebida"><option value="" disabled selected>Elige bebida</option><option value="Manzana">Manzana</option><option value="Colombiana">Colombiana</option><option value="Coca-Cola">Coca-Cola</option><option value="Coca-Cola Zero">Coca-Cola Zero</option><option value="Agua Brisa limón">Agua Brisa limón</option><option value="Agua Brisa maracuyá">Agua Brisa maracuyá</option><option value="Agua Brisa manzana (250 ml)">Agua Brisa manzana (250 ml)</option><option value="Mr. Tea limón (200 ml)">Mr. Tea limón (200 ml)</option><option value="Jugo Hit (200 ml)">Jugo Hit (200 ml)</option></select></label></div></div>
+      </div>
+      <div class="item">
+        <div class="item-linea">
+          <label><input type="checkbox" class="check-plato" name="Hawaiano15cmencombo" value="Hawaiano 15 cm en combo" onchange="toggleCantidad(this); toggleDescripcion(this)">Hawaiano</label>
+          <span data-precio="21900">$21.900</span>
+          <input type="number" class="cantidad" name="Hawaiano15cmencomboCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+        <div class="descripcion" style="display:none;">Jamón, piña, queso mozzarella y mayonesa. Incluye papas y gaseosa o limonada, al mismo valor. Elige tus papas y tu bebida.<div class="combo-opts pendiente" style="display:flex;"><div class="combo-aviso">👇 Elige tus papas y tu bebida: van incluidas en el combo, sin costo extra.</div><label>🍟 Papas<select class="opt-combo papas"><option value="" disabled selected>Elige papas</option><option value="Papas a la francesa">Papas a la francesa</option><option value="Papas en cascos">Papas en cascos</option><option value="Papas mixtas">Papas mixtas</option></select></label><label>🥤 Bebida<select class="opt-combo bebida"><option value="" disabled selected>Elige bebida</option><option value="Manzana">Manzana</option><option value="Colombiana">Colombiana</option><option value="Coca-Cola">Coca-Cola</option><option value="Coca-Cola Zero">Coca-Cola Zero</option><option value="Agua Brisa limón">Agua Brisa limón</option><option value="Agua Brisa maracuyá">Agua Brisa maracuyá</option><option value="Agua Brisa manzana (250 ml)">Agua Brisa manzana (250 ml)</option><option value="Mr. Tea limón (200 ml)">Mr. Tea limón (200 ml)</option><option value="Jugo Hit (200 ml)">Jugo Hit (200 ml)</option></select></label></div></div>
+      </div>
+      <div class="item">
+        <div class="item-linea">
+          <label><input type="checkbox" class="check-plato" name="Clasico15cmencombo" value="Clásico 15 cm en combo" onchange="toggleCantidad(this); toggleDescripcion(this)">Clásico</label>
+          <span data-precio="23900">$23.900</span>
+          <input type="number" class="cantidad" name="Clasico15cmencomboCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+        <div class="descripcion" style="display:none;">Jamón, jamón ahumado, salami, pepinos agridulces, queso mozzarella, lechuga y salsa de la casa. Incluye papas y gaseosa o limonada, al mismo valor. Elige tus papas y tu bebida.<div class="combo-opts pendiente" style="display:flex;"><div class="combo-aviso">👇 Elige tus papas y tu bebida: van incluidas en el combo, sin costo extra.</div><label>🍟 Papas<select class="opt-combo papas"><option value="" disabled selected>Elige papas</option><option value="Papas a la francesa">Papas a la francesa</option><option value="Papas en cascos">Papas en cascos</option><option value="Papas mixtas">Papas mixtas</option></select></label><label>🥤 Bebida<select class="opt-combo bebida"><option value="" disabled selected>Elige bebida</option><option value="Manzana">Manzana</option><option value="Colombiana">Colombiana</option><option value="Coca-Cola">Coca-Cola</option><option value="Coca-Cola Zero">Coca-Cola Zero</option><option value="Agua Brisa limón">Agua Brisa limón</option><option value="Agua Brisa maracuyá">Agua Brisa maracuyá</option><option value="Agua Brisa manzana (250 ml)">Agua Brisa manzana (250 ml)</option><option value="Mr. Tea limón (200 ml)">Mr. Tea limón (200 ml)</option><option value="Jugo Hit (200 ml)">Jugo Hit (200 ml)</option></select></label></div></div>
+      </div>
+      <div class="item">
+        <div class="item-linea">
+          <label><input type="checkbox" class="check-plato" name="Ahumado15cmencombo" value="Ahumado 15 cm en combo" onchange="toggleCantidad(this); toggleDescripcion(this)">Ahumado</label>
+          <span data-precio="23900">$23.900</span>
+          <input type="number" class="cantidad" name="Ahumado15cmencomboCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+        <div class="descripcion" style="display:none;">Jamón ahumado, queso mozzarella, lechuga y salsa de la casa. Incluye papas y gaseosa o limonada, al mismo valor. Elige tus papas y tu bebida.<div class="combo-opts pendiente" style="display:flex;"><div class="combo-aviso">👇 Elige tus papas y tu bebida: van incluidas en el combo, sin costo extra.</div><label>🍟 Papas<select class="opt-combo papas"><option value="" disabled selected>Elige papas</option><option value="Papas a la francesa">Papas a la francesa</option><option value="Papas en cascos">Papas en cascos</option><option value="Papas mixtas">Papas mixtas</option></select></label><label>🥤 Bebida<select class="opt-combo bebida"><option value="" disabled selected>Elige bebida</option><option value="Manzana">Manzana</option><option value="Colombiana">Colombiana</option><option value="Coca-Cola">Coca-Cola</option><option value="Coca-Cola Zero">Coca-Cola Zero</option><option value="Agua Brisa limón">Agua Brisa limón</option><option value="Agua Brisa maracuyá">Agua Brisa maracuyá</option><option value="Agua Brisa manzana (250 ml)">Agua Brisa manzana (250 ml)</option><option value="Mr. Tea limón (200 ml)">Mr. Tea limón (200 ml)</option><option value="Jugo Hit (200 ml)">Jugo Hit (200 ml)</option></select></label></div></div>
+      </div>
+      <div class="item">
+        <div class="item-linea">
+          <label><input type="checkbox" class="check-plato" name="Pollo15cmencombo" value="Pollo 15 cm en combo" onchange="toggleCantidad(this); toggleDescripcion(this)">Pollo</label>
+          <span data-precio="23900">$23.900</span>
+          <input type="number" class="cantidad" name="Pollo15cmencomboCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+        <div class="descripcion" style="display:none;">Pollo desmechado, queso mozzarella, lechuga, tomate y salsa de la casa. Incluye papas y gaseosa o limonada, al mismo valor. Elige tus papas y tu bebida.<div class="combo-opts pendiente" style="display:flex;"><div class="combo-aviso">👇 Elige tus papas y tu bebida: van incluidas en el combo, sin costo extra.</div><label>🍟 Papas<select class="opt-combo papas"><option value="" disabled selected>Elige papas</option><option value="Papas a la francesa">Papas a la francesa</option><option value="Papas en cascos">Papas en cascos</option><option value="Papas mixtas">Papas mixtas</option></select></label><label>🥤 Bebida<select class="opt-combo bebida"><option value="" disabled selected>Elige bebida</option><option value="Manzana">Manzana</option><option value="Colombiana">Colombiana</option><option value="Coca-Cola">Coca-Cola</option><option value="Coca-Cola Zero">Coca-Cola Zero</option><option value="Agua Brisa limón">Agua Brisa limón</option><option value="Agua Brisa maracuyá">Agua Brisa maracuyá</option><option value="Agua Brisa manzana (250 ml)">Agua Brisa manzana (250 ml)</option><option value="Mr. Tea limón (200 ml)">Mr. Tea limón (200 ml)</option><option value="Jugo Hit (200 ml)">Jugo Hit (200 ml)</option></select></label></div></div>
+      </div>
+      <div class="item">
+        <div class="item-linea">
+          <label><input type="checkbox" class="check-plato" name="Tropical15cmencombo" value="Tropical 15 cm en combo" onchange="toggleCantidad(this); toggleDescripcion(this)">Tropical</label>
+          <span data-precio="23900">$23.900</span>
+          <input type="number" class="cantidad" name="Tropical15cmencomboCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+        <div class="descripcion" style="display:none;">Pollo desmechado, piña, queso mozzarella, lechuga y salsa de la casa. Incluye papas y gaseosa o limonada, al mismo valor. Elige tus papas y tu bebida.<div class="combo-opts pendiente" style="display:flex;"><div class="combo-aviso">👇 Elige tus papas y tu bebida: van incluidas en el combo, sin costo extra.</div><label>🍟 Papas<select class="opt-combo papas"><option value="" disabled selected>Elige papas</option><option value="Papas a la francesa">Papas a la francesa</option><option value="Papas en cascos">Papas en cascos</option><option value="Papas mixtas">Papas mixtas</option></select></label><label>🥤 Bebida<select class="opt-combo bebida"><option value="" disabled selected>Elige bebida</option><option value="Manzana">Manzana</option><option value="Colombiana">Colombiana</option><option value="Coca-Cola">Coca-Cola</option><option value="Coca-Cola Zero">Coca-Cola Zero</option><option value="Agua Brisa limón">Agua Brisa limón</option><option value="Agua Brisa maracuyá">Agua Brisa maracuyá</option><option value="Agua Brisa manzana (250 ml)">Agua Brisa manzana (250 ml)</option><option value="Mr. Tea limón (200 ml)">Mr. Tea limón (200 ml)</option><option value="Jugo Hit (200 ml)">Jugo Hit (200 ml)</option></select></label></div></div>
+      </div>
+      <div class="item">
+        <div class="item-linea">
+          <label><input type="checkbox" class="check-plato" name="SandwichDesmechado15cmencombo" value="Sándwich Desmechado 15 cm en combo" onchange="toggleCantidad(this); toggleDescripcion(this)">Sándwich Desmechado</label>
+          <span data-precio="24500">$24.500</span>
+          <input type="number" class="cantidad" name="SandwichDesmechado15cmencomboCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+        <div class="descripcion" style="display:none;">Carne desmechada, apio, pimentón, cebolla, mostaza, salsa BBQ, pasta de tomate, lechuga, queso mozzarella, tomate y salsa de la casa. Incluye papas y gaseosa o limonada, al mismo valor. Elige tus papas y tu bebida.<div class="combo-opts pendiente" style="display:flex;"><div class="combo-aviso">👇 Elige tus papas y tu bebida: van incluidas en el combo, sin costo extra.</div><label>🍟 Papas<select class="opt-combo papas"><option value="" disabled selected>Elige papas</option><option value="Papas a la francesa">Papas a la francesa</option><option value="Papas en cascos">Papas en cascos</option><option value="Papas mixtas">Papas mixtas</option></select></label><label>🥤 Bebida<select class="opt-combo bebida"><option value="" disabled selected>Elige bebida</option><option value="Manzana">Manzana</option><option value="Colombiana">Colombiana</option><option value="Coca-Cola">Coca-Cola</option><option value="Coca-Cola Zero">Coca-Cola Zero</option><option value="Agua Brisa limón">Agua Brisa limón</option><option value="Agua Brisa maracuyá">Agua Brisa maracuyá</option><option value="Agua Brisa manzana (250 ml)">Agua Brisa manzana (250 ml)</option><option value="Mr. Tea limón (200 ml)">Mr. Tea limón (200 ml)</option><option value="Jugo Hit (200 ml)">Jugo Hit (200 ml)</option></select></label></div></div>
+      </div>
+      <div class="item">
+        <div class="item-linea">
+          <label><input type="checkbox" class="check-plato" name="SandwichAzteca15cmencombo" value="Sándwich Azteca 15 cm en combo" onchange="toggleCantidad(this); toggleDescripcion(this)">Sándwich Azteca</label>
+          <span data-precio="24900">$24.900</span>
+          <input type="number" class="cantidad" name="SandwichAzteca15cmencomboCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+        <div class="descripcion" style="display:none;">Carne desmechada, chile suave, guacamole, tostacos, queso mozzarella, lechuga, cebolla, tomate y salsa de la casa. Incluye papas y gaseosa o limonada, al mismo valor. Elige tus papas y tu bebida.<div class="combo-opts pendiente" style="display:flex;"><div class="combo-aviso">👇 Elige tus papas y tu bebida: van incluidas en el combo, sin costo extra.</div><label>🍟 Papas<select class="opt-combo papas"><option value="" disabled selected>Elige papas</option><option value="Papas a la francesa">Papas a la francesa</option><option value="Papas en cascos">Papas en cascos</option><option value="Papas mixtas">Papas mixtas</option></select></label><label>🥤 Bebida<select class="opt-combo bebida"><option value="" disabled selected>Elige bebida</option><option value="Manzana">Manzana</option><option value="Colombiana">Colombiana</option><option value="Coca-Cola">Coca-Cola</option><option value="Coca-Cola Zero">Coca-Cola Zero</option><option value="Agua Brisa limón">Agua Brisa limón</option><option value="Agua Brisa maracuyá">Agua Brisa maracuyá</option><option value="Agua Brisa manzana (250 ml)">Agua Brisa manzana (250 ml)</option><option value="Mr. Tea limón (200 ml)">Mr. Tea limón (200 ml)</option><option value="Jugo Hit (200 ml)">Jugo Hit (200 ml)</option></select></label></div></div>
+      </div>
+      <div class="item">
+        <div class="item-linea">
+          <label><input type="checkbox" class="check-plato" name="SandwichPaisa15cmencombo" value="Sándwich Paisa 15 cm en combo" onchange="toggleCantidad(this); toggleDescripcion(this)">Sándwich Paisa</label>
+          <span data-precio="25000">$25.000</span>
+          <input type="number" class="cantidad" name="SandwichPaisa15cmencomboCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+        <div class="descripcion" style="display:none;">Carne desmechada, frijol refrito, cebolla, maicitos, guacamole, queso mozzarella, lechuga, tomate y salsa de la casa. Incluye papas y gaseosa o limonada, al mismo valor. Elige tus papas y tu bebida.<div class="combo-opts pendiente" style="display:flex;"><div class="combo-aviso">👇 Elige tus papas y tu bebida: van incluidas en el combo, sin costo extra.</div><label>🍟 Papas<select class="opt-combo papas"><option value="" disabled selected>Elige papas</option><option value="Papas a la francesa">Papas a la francesa</option><option value="Papas en cascos">Papas en cascos</option><option value="Papas mixtas">Papas mixtas</option></select></label><label>🥤 Bebida<select class="opt-combo bebida"><option value="" disabled selected>Elige bebida</option><option value="Manzana">Manzana</option><option value="Colombiana">Colombiana</option><option value="Coca-Cola">Coca-Cola</option><option value="Coca-Cola Zero">Coca-Cola Zero</option><option value="Agua Brisa limón">Agua Brisa limón</option><option value="Agua Brisa maracuyá">Agua Brisa maracuyá</option><option value="Agua Brisa manzana (250 ml)">Agua Brisa manzana (250 ml)</option><option value="Mr. Tea limón (200 ml)">Mr. Tea limón (200 ml)</option><option value="Jugo Hit (200 ml)">Jugo Hit (200 ml)</option></select></label></div></div>
+      </div>
+      <div class="item">
+        <div class="item-linea">
+          <label><input type="checkbox" class="check-plato" name="SandwichCerdoAgridulce15cmencombo" value="Sándwich Cerdo Agridulce 15 cm en combo" onchange="toggleCantidad(this); toggleDescripcion(this)">Sándwich Cerdo Agridulce</label>
+          <span data-precio="24500">$24.500</span>
+          <input type="number" class="cantidad" name="SandwichCerdoAgridulce15cmencomboCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+        <div class="descripcion" style="display:none;">Lomo de cerdo, salsa agridulce, queso mozzarella, tomate y salsa de la casa. Incluye papas y gaseosa o limonada, al mismo valor. Elige tus papas y tu bebida.<div class="combo-opts pendiente" style="display:flex;"><div class="combo-aviso">👇 Elige tus papas y tu bebida: van incluidas en el combo, sin costo extra.</div><label>🍟 Papas<select class="opt-combo papas"><option value="" disabled selected>Elige papas</option><option value="Papas a la francesa">Papas a la francesa</option><option value="Papas en cascos">Papas en cascos</option><option value="Papas mixtas">Papas mixtas</option></select></label><label>🥤 Bebida<select class="opt-combo bebida"><option value="" disabled selected>Elige bebida</option><option value="Manzana">Manzana</option><option value="Colombiana">Colombiana</option><option value="Coca-Cola">Coca-Cola</option><option value="Coca-Cola Zero">Coca-Cola Zero</option><option value="Agua Brisa limón">Agua Brisa limón</option><option value="Agua Brisa maracuyá">Agua Brisa maracuyá</option><option value="Agua Brisa manzana (250 ml)">Agua Brisa manzana (250 ml)</option><option value="Mr. Tea limón (200 ml)">Mr. Tea limón (200 ml)</option><option value="Jugo Hit (200 ml)">Jugo Hit (200 ml)</option></select></label></div></div>
+      </div>
+    </div>
+  </section>
+  <!-- ===== PAPAS ===== -->
+  <section class="menu-section" style="--i:4">
+    <h2 onclick="toggleMenu(this)">🍟 Papas</h2>
+    <div class="platos" style="display:none;">
+      <div class="item">
+        <div class="item-linea">
+          <label><input type="checkbox" class="check-plato" name="Papasalafrancesa" value="Papas a la francesa" onchange="toggleCantidad(this); toggleDescripcion(this)">Papas a la francesa</label>
+          <span data-precio="8300">$8.300</span>
+          <input type="number" class="cantidad" name="PapasalafrancesaCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+        <div class="descripcion" style="display:none;">Porción de 160 gr.</div>
+      </div>
+      <div class="item">
+        <div class="item-linea">
+          <label><input type="checkbox" class="check-plato" name="Papasencascos" value="Papas en cascos" onchange="toggleCantidad(this); toggleDescripcion(this)">Papas en cascos</label>
+          <span data-precio="8300">$8.300</span>
+          <input type="number" class="cantidad" name="PapasencascosCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+        <div class="descripcion" style="display:none;">Porción de 160 gr.</div>
+      </div>
+      <div class="item">
+        <div class="item-linea">
+          <label><input type="checkbox" class="check-plato" name="Papasmixtas" value="Papas mixtas" onchange="toggleCantidad(this); toggleDescripcion(this)">Papas mixtas</label>
+          <span data-precio="8300">$8.300</span>
+          <input type="number" class="cantidad" name="PapasmixtasCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+        <div class="descripcion" style="display:none;">Porción de 160 gr.</div>
+      </div>
+    </div>
+  </section>
+  <!-- ===== BEBIDAS ===== -->
+  <section class="menu-section" style="--i:5">
+    <h2 onclick="toggleMenu(this)">🥤 Bebidas</h2>
+    <div class="platos" style="display:none;">
+      <div class="item">
+        <div class="item-linea">
+          <label><input type="checkbox" class="check-plato" name="Limonadanatural16oz" value="Limonada natural (16 oz)" onchange="toggleCantidad(this); toggleDescripcion(this)">Limonada natural (16 oz)</label>
+          <span data-precio="8000">$8.000</span>
+          <input type="number" class="cantidad" name="Limonadanatural16ozCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+      </div>
+      <div class="item">
+        <div class="item-linea">
+          <label><input type="checkbox" class="check-plato" name="Limonadadecoco" value="Limonada de coco" onchange="toggleCantidad(this); toggleDescripcion(this)">Limonada de coco</label>
+          <span data-precio="13000">$13.000</span>
+          <input type="number" class="cantidad" name="LimonadadecocoCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+      </div>
+      <div class="item">
+        <div class="item-linea">
+          <label><input type="checkbox" class="check-plato" name="Limonadadecereza" value="Limonada de cereza" onchange="toggleCantidad(this); toggleDescripcion(this)">Limonada de cereza</label>
+          <span data-precio="12000">$12.000</span>
+          <input type="number" class="cantidad" name="LimonadadecerezaCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+      </div>
+      <div class="item">
+        <div class="item-linea">
+          <label><input type="checkbox" class="check-plato" name="Limonadadepinacolada" value="Limonada de piña colada" onchange="toggleCantidad(this); toggleDescripcion(this)">Limonada de piña colada</label>
+          <span data-precio="13000">$13.000</span>
+          <input type="number" class="cantidad" name="LimonadadepinacoladaCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+      </div>
+      <div class="item">
+        <div class="item-linea">
+          <label><input type="checkbox" class="check-plato" name="CocaCola400ml" value="Coca-Cola 400 ml" onchange="toggleCantidad(this); toggleDescripcion(this)">Coca-Cola 400 ml</label>
+          <span data-precio="5500">$5.500</span>
+          <input type="number" class="cantidad" name="CocaCola400mlCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+      </div>
+      <div class="item">
+        <div class="item-linea">
+          <label><input type="checkbox" class="check-plato" name="Postobon400ml" value="Postobón 400 ml" onchange="toggleCantidad(this); toggleDescripcion(this)">Postobón 400 ml</label>
+          <span data-precio="5500">$5.500</span>
+          <input type="number" class="cantidad" name="Postobon400mlCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+      </div>
+      <div class="item">
+        <div class="item-linea">
+          <label><input type="checkbox" class="check-plato" name="CocaCola250ml" value="Coca-Cola 250 ml" onchange="toggleCantidad(this); toggleDescripcion(this)">Coca-Cola 250 ml</label>
+          <span data-precio="3600">$3.600</span>
+          <input type="number" class="cantidad" name="CocaCola250mlCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+      </div>
+      <div class="item">
+        <div class="item-linea">
+          <label><input type="checkbox" class="check-plato" name="Postobon250ml" value="Postobón 250 ml" onchange="toggleCantidad(this); toggleDescripcion(this)">Postobón 250 ml</label>
+          <span data-precio="3600">$3.600</span>
+          <input type="number" class="cantidad" name="Postobon250mlCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+      </div>
+      <div class="item">
+        <div class="item-linea">
+          <label><input type="checkbox" class="check-plato" name="FuzeTea" value="Fuze Tea" onchange="toggleCantidad(this); toggleDescripcion(this)">Fuze Tea</label>
+          <span data-precio="4500">$4.500</span>
+          <input type="number" class="cantidad" name="FuzeTeaCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+      </div>
+      <div class="item">
+        <div class="item-linea">
+          <label><input type="checkbox" class="check-plato" name="Jugoenagua" value="Jugo en agua" onchange="toggleCantidad(this); toggleDescripcion(this)">Jugo en agua</label>
+          <select class="sabor"><option value="Mango">Mango</option><option value="Mora">Mora</option><option value="Fresa">Fresa</option><option value="Guanábana">Guanábana</option><option value="Maracuyá">Maracuyá</option><option value="Mandarina">Mandarina</option></select><span data-precio="8500">$8.500</span>
+          <input type="number" class="cantidad" name="JugoenaguaCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+      </div>
+      <div class="item">
+        <div class="item-linea">
+          <label><input type="checkbox" class="check-plato" name="Jugoenleche" value="Jugo en leche" onchange="toggleCantidad(this); toggleDescripcion(this)">Jugo en leche</label>
+          <select class="sabor"><option value="Mango">Mango</option><option value="Mora">Mora</option><option value="Fresa">Fresa</option><option value="Guanábana">Guanábana</option><option value="Maracuyá">Maracuyá</option><option value="Mandarina">Mandarina</option></select><span data-precio="9500">$9.500</span>
+          <input type="number" class="cantidad" name="JugoenlecheCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- ===== ADICIONES ===== -->
+  <section class="menu-section" style="--i:6">
+    <h2 onclick="toggleMenu(this)">➕ Adiciones</h2>
+    <div class="platos" style="display:none;">
+      <div class="item">
+        <div class="item-linea">
+          <label><input type="checkbox" class="check-plato" name="Adiciondequesomozzarella" value="Adición de queso mozzarella" onchange="toggleCantidad(this); toggleDescripcion(this)">Queso mozzarella</label>
+          <span data-precio="5000">$5.000</span>
+          <input type="number" class="cantidad" name="AdiciondequesomozzarellaCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+      </div>
+      <div class="item">
+        <div class="item-linea">
+          <label><input type="checkbox" class="check-plato" name="Adiciondepepinosagridulces" value="Adición de pepinos agridulces" onchange="toggleCantidad(this); toggleDescripcion(this)">Pepinos agridulces</label>
+          <span data-precio="4900">$4.900</span>
+          <input type="number" class="cantidad" name="AdiciondepepinosagridulcesCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+      </div>
+      <div class="item">
+        <div class="item-linea">
+          <label><input type="checkbox" class="check-plato" name="Adiciondesalsadeajo" value="Adición de salsa de ajo" onchange="toggleCantidad(this); toggleDescripcion(this)">Salsa de ajo</label>
+          <span data-precio="1700">$1.700</span>
+          <input type="number" class="cantidad" name="AdiciondesalsadeajoCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+      </div>
+      <div class="item">
+        <div class="item-linea">
+          <label><input type="checkbox" class="check-plato" name="Adiciondejamonahumado" value="Adición de jamón ahumado" onchange="toggleCantidad(this); toggleDescripcion(this)">Jamón ahumado</label>
+          <span data-precio="6000">$6.000</span>
+          <input type="number" class="cantidad" name="AdiciondejamonahumadoCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+      </div>
+      <div class="item">
+        <div class="item-linea">
+          <label><input type="checkbox" class="check-plato" name="Adiciondechampinones" value="Adición de champiñones" onchange="toggleCantidad(this); toggleDescripcion(this)">Champiñones</label>
+          <span data-precio="4900">$4.900</span>
+          <input type="number" class="cantidad" name="AdiciondechampinonesCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+      </div>
+      <div class="item">
+        <div class="item-linea">
+          <label><input type="checkbox" class="check-plato" name="Adiciondepollodesmechado" value="Adición de pollo desmechado" onchange="toggleCantidad(this); toggleDescripcion(this)">Pollo desmechado</label>
+          <span data-precio="8000">$8.000</span>
+          <input type="number" class="cantidad" name="AdiciondepollodesmechadoCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+      </div>
+      <div class="item">
+        <div class="item-linea">
+          <label><input type="checkbox" class="check-plato" name="Adiciondesalami" value="Adición de salami" onchange="toggleCantidad(this); toggleDescripcion(this)">Salami</label>
+          <span data-precio="4500">$4.500</span>
+          <input type="number" class="cantidad" name="AdiciondesalamiCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+      </div>
+      <div class="item">
+        <div class="item-linea">
+          <label><input type="checkbox" class="check-plato" name="Adiciondetocineta" value="Adición de tocineta" onchange="toggleCantidad(this); toggleDescripcion(this)">Tocineta</label>
+          <span data-precio="5500">$5.500</span>
+          <input type="number" class="cantidad" name="AdiciondetocinetaCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+      </div>
+      <div class="item">
+        <div class="item-linea">
+          <label><input type="checkbox" class="check-plato" name="Adiciondepina" value="Adición de piña" onchange="toggleCantidad(this); toggleDescripcion(this)">Piña</label>
+          <span data-precio="4700">$4.700</span>
+          <input type="number" class="cantidad" name="AdiciondepinaCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+      </div>
+      <div class="item">
+        <div class="item-linea">
+          <label><input type="checkbox" class="check-plato" name="Adiciondejalapenos" value="Adición de jalapeños" onchange="toggleCantidad(this); toggleDescripcion(this)">Jalapeños</label>
+          <span data-precio="4900">$4.900</span>
+          <input type="number" class="cantidad" name="AdiciondejalapenosCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+      </div>
+      <div class="item">
+        <div class="item-linea">
+          <label><input type="checkbox" class="check-plato" name="Adiciondemaicitos" value="Adición de maicitos" onchange="toggleCantidad(this); toggleDescripcion(this)">Maicitos</label>
+          <span data-precio="3600">$3.600</span>
+          <input type="number" class="cantidad" name="AdiciondemaicitosCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+      </div>
+      <div class="item">
+        <div class="item-linea">
+          <label><input type="checkbox" class="check-plato" name="Adiciondecarnedesmechada" value="Adición de carne desmechada" onchange="toggleCantidad(this); toggleDescripcion(this)">Carne desmechada</label>
+          <span data-precio="8000">$8.000</span>
+          <input type="number" class="cantidad" name="AdiciondecarnedesmechadaCantidad" value="0" min="0" disabled onchange="calcularTotal()">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== DETALLES DEL CLIENTE ===== -->
+  <section class="menu-section" style="--i:7">
+    <h2>📝 Detalles del Cliente</h2>
+    <div class="form-group">
+      <label for="nombre">👤 Nombre:</label>
+      <input type="text" id="nombre" name="nombre" required placeholder="Tu nombre">
+    </div>
+    <div class="form-group">
+      <label for="telefono">📞 Número de WhatsApp:</label>
+      <input type="tel" id="telefono" name="telefono" required placeholder="Ej: 3001234567">
+    </div>
+    <div class="form-group">
+      <label for="tipoEntrega">📦 Tipo de entrega:</label>
+      <select id="tipoEntrega" name="tipoEntrega" required>
+        <option value="">-- Selecciona --</option>
+        <option value="Recoger en el local">Recoger en el local</option>
+        <option value="A domicilio">A domicilio</option>
+        <option value="Comer dentro del local">Comer dentro del local</option>
+      </select>
+    </div>
+    <div id="direccionField" class="form-group" style="display:none;">
+      <p id="costoDomicilio" style="display:none;color:red;font-weight:bold;">El costo del domicilio depende del barrio y se cuadra por WhatsApp.</p>
+      <label for="direccion">📍 Dirección:</label>
+      <input type="text" id="direccion" name="direccion">
+    </div>
+    <div id="mesaField" class="form-group" style="display:none;">
+      <label>🔢 Número de mesa:</label>
+      <input type="text" id="numeroMesa" name="numeroMesa">
+    </div>
+    <div class="form-group">
+      <label for="tipoPago">💰 Tipo de pago:</label>
+      <select id="tipoPago" name="tipoPago" required><option value="">-- Selecciona --</option><option value="Efectivo">Efectivo</option><option value="Llave">Llave</option><option value="Bancolombia">Bancolombia</option></select>
+    </div>
+    <div id="efectivoField" class="form-group" style="display:none;">
+      <label>💵 Con cuánto pagará:</label>
+      <small>Esto ayuda a preparar el cambio correcto 🙏</small>
+      <input type="text" id="efectivoCliente" name="efectivoMonto">
+    </div>
+    <div id="infoPago" style="display:none;">
+      <div class="info-transferencia" id="infoLlave" style="display:none;">
+        <div class="pago-titulo">Llave Bancolombia</div>
+        <div class="pago-cuenta">
+          <div class="pago-titular">👤 Nancy Cataño</div>
+          <div class="pago-dato"><span class="pago-num">39172092</span><button type="button" class="copiar" onclick="copiarDato(this, '39172092')">📋 Copiar</button></div>
+        </div>
+        <div class="pago-cuenta">
+          <div class="pago-titular">👤 María Velez</div>
+          <div class="pago-dato"><span class="pago-num">21451206</span><button type="button" class="copiar" onclick="copiarDato(this, '21451206')">📋 Copiar</button></div>
+        </div>
+        <small>Envía el pantallazo del pago por WhatsApp 🙏</small>
+      </div>
+      <div class="info-transferencia" id="infoBanco" style="display:none;">
+        <div class="pago-titulo">Bancolombia – Ahorros</div>
+        <div class="pago-cuenta">
+          <div class="pago-titular">👤 Nancy Cataño</div>
+          <div class="pago-dato"><span class="pago-num">27997396851</span><button type="button" class="copiar" onclick="copiarDato(this, '27997396851')">📋 Copiar</button></div>
+        </div>
+        <div class="pago-cuenta">
+          <div class="pago-titular">👤 María Velez</div>
+          <div class="pago-dato"><span class="pago-num">65193713194</span><button type="button" class="copiar" onclick="copiarDato(this, '65193713194')">📋 Copiar</button></div>
+        </div>
+        <small>Envía el pantallazo del pago por WhatsApp 🙏</small>
+      </div>
+    </div>
+    <div class="form-group">
+      <label for="especificaciones">📒 Especificaciones:</label>
+      <textarea id="especificaciones" name="especificaciones" rows="3" placeholder="Ej: sin cebolla, sin salsas..."></textarea>
+    </div>
+  </section>
+
+  <!-- ===== TOTAL ===== -->
+  <section class="menu-section" style="--i:8">
+    <h2>💸 Total: <span id="total">$0</span></h2>
+    <input type="hidden" name="totalPedido" id="totalPedido">
+    <div class="form-group">
+      <label class="chk"><input type="checkbox" id="confirmPedido" required> ✅ Autorizo el tratamiento de mis datos para gestionar este pedido.</label>
+    </div>
+    <button type="submit" class="btn">📲 Enviar Pedido</button>
+  </section>
+
+</form>
+<footer>Sr. Sándwich · Carrera 48 # 48 17, Asturias, Itagüí</footer>
+</div>
+<div id="avisoTamanos" class="aviso-flotante" role="status" style="display:none;"><span></span><button type="button" aria-label="Cerrar">✕</button></div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
